@@ -1,0 +1,88 @@
+/* Reset & base */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: #0f172a; /* slate-900 */
+  background: #f8fafc; /* slate-50 */
+}
+
+:root {
+  --radius: 16px;
+  --border: 1px solid rgba(15, 23, 42, 0.08);
+  --shadow: 0 6px 24px rgba(2, 6, 23, 0.06);
+  --brand: #111827; /* gray-900 */
+}
+
+/* Layout */
+.container { max-width: 1120px; margin: 0 auto; padding: 24px; }
+.header { text-align: center; margin-bottom: 28px; }
+.title { font-size: 2.25rem; line-height: 1.1; margin: 0 0 6px; }
+.subtitle { margin: 0; color: #475569; }
+
+/* Controls */
+.controls { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 20px 0 24px; }
+.category-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  border: var(--border);
+  background: white;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip.active { background: var(--brand); color: white; border-color: var(--brand); }
+.search {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: var(--border);
+  outline: none;
+}
+.search:focus { box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25); }
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Card */
+.card { background: white; border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.card-image { width: 100%; height: 160px; object-fit: cover; display: block; }
+.card-body { padding: 14px 16px 18px; }
+.card-title { margin: 0 0 8px; font-size: 1.1rem; }
+.card-meta { margin: 0 0 10px; color: #64748b; font-size: 0.9rem; }
+.card-desc { margin: 0; color: #334155; }
+
+/* Empty state */
+.empty { text-align: center; color: #64748b; margin: 32px 0; }
+
+/* Pagination */
+.pagination { display: flex; justify-content: center; gap: 8px; margin: 28px 0 8px; }
+.page-btn {
+  border: var(--border);
+  background: white;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.page-btn.active { background: var(--brand); color: white; border-color: var(--brand); }
+
+/* Small screens → two controls per row */
+@media (min-width: 640px) {
+  .controls { grid-template-columns: 1fr auto; align-items: center; }
+  .search { width: 280px; }
+}
+
+/* Larger card image on big screens */
+@media (min-width: 1024px) {
+  .card-image { height: 180px; }
+}
+
+/* Accessibly hide labels while keeping for screen readers */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
